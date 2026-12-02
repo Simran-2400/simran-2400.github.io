@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simran Vishnoi</title>
+<meta name="description" content="Simran Vishnoi, MSc Data Science for Management student at the University of Parma. Research on sustainability reporting, greenwashing and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, academic, warm; a research profile a professor reads in 30 seconds
+   IDEA: the first page of a sustainability report, read with a fact-checker's eye
+   PICTURE: her photo on a deep brown band, plus a drawn claims-vs-reality pipeline for the thesis
+   COLOUR and TYPE: walnut brown fields, white paper, sand panels, one leaf-green accent; Newsreader + Hanken Grotesk
+   LAYOUT: brown hero band, then white sections with sand cards, contact band closes in brown */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1512);--ink:light-dark(#2a1f19,#efe6dc);--soft:light-dark(#6b5a4e,#bfae9f);
+--sand:light-dark(#f4ede5,#261d18);--line:light-dark(#e3d6c8,#3a2d25);
+--brown:#3b2a20;--brown2:#5a4031;--on:#f6efe7;--leaf:light-dark(#5f7f2e,#9cc068)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:21px;font-weight:500}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:var(--brown);color:var(--on);border-bottom:1px solid #ffffff1f}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,18px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:Newsreader,serif;font-size:19px;font-weight:600;margin-right:auto}
+nav a,nav b{flex:none}nav a{text-decoration:none;font-size:15px;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--brown);color:var(--on)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,76px);line-height:1}
+.lead{font-size:clamp(18px,1.9vw,21px);margin:18px 0 8px;max-width:34ch;color:#f6efe7}
+.where{color:#d8c6b4;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #f6efe766;text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{background:var(--on);color:var(--brown);border-color:var(--on)}
+.btn:hover{border-color:var(--on)}.btn:focus-visible,a:focus-visible{outline:3px solid #9cc068;outline-offset:3px}
+.portrait{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1}
+.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:6px solid var(--brown2);box-shadow:0 24px 48px #0005}
+.portrait svg{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none}
+.tag{position:absolute;background:var(--on);color:var(--brown);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px #0004}
+.t1{left:-6%;top:12%}.t2{right:-4%;top:46%}.t3{left:4%;bottom:6%}
+.hero .facts{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff26;margin-top:clamp(32px,4vw,52px);border-radius:14px;overflow:hidden}
+.facts div{background:var(--brown2);padding:14px 16px;font-size:14px;color:#e8dacb}
+.facts strong{display:block;font-family:Newsreader,serif;font-size:22px;color:var(--on);font-weight:600}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.intro p{margin:0 0 14px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14.5px}
+.feature{background:var(--sand);border-radius:22px;padding:clamp(22px,3.4vw,44px);border:1px solid var(--line)}
+.feature .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:baseline}
+.kicker{color:var(--leaf);font-weight:600;font-size:15px}
+.feature p{max-width:68ch}
+.fig{position:relative;margin:24px 0 18px}
+.fig svg{width:100%;height:auto;display:block}
+.steps{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card .meta{font-size:13.5px;color:var(--leaf);font-weight:600}
+.card.wide{grid-column:1/-1}.card ul{margin:2px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}.card li{margin:4px 0}
+.card .links{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:600}
+.alt{background:var(--sand)}
+.alt .card{background:var(--bg)}
+.tl{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{color:var(--soft);font-size:15px}
+.row p{margin:6px 0 0;max-width:66ch}
+.row ul{margin:8px 0 0;padding-left:18px}.row li{margin:3px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.lang{display:grid;gap:12px}
+.lang div{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15.5px}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--brown2)}
+:root[data-theme=dark] .meter i{background:#bfa58d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .meter i{background:#bfa58d}}
+.contact{background:var(--brown);color:var(--on)}
+.contact p{color:#e8dacb;max-width:56ch}
+.contact .mail{font-size:clamp(18px,2.4vw,24px);font-family:Newsreader,serif;word-break:break-all}
+footer{background:var(--brown);color:#bfae9f;font-size:13.5px;padding:0 max(5vw,18px) 28px}
+@media(max-width:820px){.hero .wrap,.intro,.two{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(72%,280px)}.hero .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.fig{display:none}.steps{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}.steps li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.steps b{display:block}.tag{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.portrait img{animation:rise .8s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<b>Simran Vishnoi</b>
+<a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" id="top">
+<div class="wrap">
+<div>
+<h1>Simran Vishnoi</h1>
+<p class="lead">I use data to check whether sustainability claims hold up.</p>
+<p class="where">MSc Data Science for Management, University of Parma. Based in Parma, Italy.</p>
+<div class="btns">
+<a class="btn main" href="mailto:simran.vishnoi@studenti.unipr.it">Email me</a>
+<a class="btn" href="cv.pdf">Download CV</a>
+<a class="btn" href="https://www.linkedin.com/in/simran-vishnoi">LinkedIn</a>
+<a class="btn" href="https://github.com/Simran-2400">GitHub</a>
+</div>
+</div>
+<div class="portrait">
+<img src="photo.jpg" alt="Portrait of Simran Vishnoi" width="600" height="600">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#9cc068" stroke-width=".5" stroke-dasharray="1.2 2.2"/></svg>
+<span class="tag t1">Sustainability reporting</span>
+<span class="tag t2">Python + NLP</span>
+<span class="tag t3">EU GREEN</span>
+</div>
+</div>
+<div class="wrap facts">
+<div><strong>MSc</strong>Data Science for Management, 2025 to 2027</div>
+<div><strong>2</strong>EU GREEN intensive programmes</div>
+<div><strong>5</strong>Italian banks analysed in my thesis</div>
+<div><strong>3</strong>languages: English, Hindi, Italian</div>
+</div>
+</header>
+
+<section class="band" id="about">
+<div class="wrap intro">
+<div>
+<h2>About me</h2>
+<p>I came to data from business. After a BBA in India I spent about a year in operations at PhysicsWallah, one of India's largest EdTech companies, where I handled data and communication for around 500 students a day. That job taught me how much a decision depends on clean, honest information.</p>
+<p>Now I'm doing a master's in Data Science for Management at the University of Parma. Most of my work sits where sustainability, business and data meet. I'm most interested in what companies say about their impact, and whether the numbers back it up.</p>
+</div>
+<div>
+<h3 style="margin-bottom:12px">Research interests</h3>
+<div class="chips">
+<span>Greenwashing detection</span><span>CSRD and ESG disclosure</span><span>Sustainable finance</span><span>Text analysis of corporate reports</span><span>AI for sustainable business</span><span>Circular economy</span>
+</div>
+<h3 style="margin:26px 0 12px">Tools I use</h3>
+<div class="chips">
+<span>Python (pandas, NLP)</span><span>SQL</span><span>MATLAB</span><span>Julia</span><span>Excel</span><span>Streamlit</span><span>Git and GitHub</span><span>Tally</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="research" style="padding-top:0">
+<div class="wrap feature">
+<div class="top">
+<h2 style="margin:0">Do banks do what their reports say?</h2>
+<span class="kicker">Master's thesis, in progress</span>
+</div>
+<p>Since the CSRD, big European banks publish long sustainability statements every year. I'm building a tool in Python that reads these reports for five Italian banks (Intesa Sanpaolo, UniCredit, Banco BPM, BPER Banca and Monte dei Paschi) and checks them in two steps. First it looks at the writing itself: how specific, measurable and verifiable the climate statements are. Then it compares the promises with what the banks actually finance, using several independent public sources rather than one.</p>
+<div class="fig" role="img" aria-label="Pipeline: sustainability reports go into a text check, which gives a claim score, then a reality check against financing data, then a final verdict.">
+<svg viewBox="0 0 1000 210" font-family="Hanken Grotesk, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a6a54"/></marker></defs>
+<g fill="none" stroke="#8a6a54" stroke-width="2" marker-end="url(#ar)"><path d="M190 100H238"/><path d="M430 100H478"/><path d="M670 100H718"/></g>
+<g>
+<rect x="40" y="38" width="120" height="140" rx="8" fill="#fff" stroke="#c9b29d"/>
+<rect x="30" y="28" width="120" height="140" rx="8" fill="#fff" stroke="#c9b29d"/>
+<g fill="#e3d6c8"><rect x="46" y="50" width="70" height="8" rx="3"/><rect x="46" y="68" width="88" height="6" rx="3"/><rect x="46" y="82" width="80" height="6" rx="3"/><rect x="46" y="96" width="88" height="6" rx="3"/><rect x="46" y="110" width="60" height="6" rx="3"/></g>
+<rect x="46" y="128" width="54" height="24" rx="4" fill="#6f8f3a" opacity=".85"/>
+<text x="90" y="200" text-anchor="middle" font-size="15" fill="#6b5a4e">CSRD reports</text>
+</g>
+<g>
+<rect x="250" y="40" width="170" height="120" rx="14" fill="#3b2a20"/>
+<circle cx="318" cy="92" r="24" fill="none" stroke="#f6efe7" stroke-width="5"/><path d="M335 109l20 20" stroke="#f6efe7" stroke-width="7" stroke-linecap="round"/>
+<text x="335" y="200" text-anchor="middle" font-size="15" fill="#6b5a4e">1. Text check</text>
+</g>
+<g>
+<rect x="490" y="40" width="170" height="120" rx="14" fill="#fff" stroke="#c9b29d"/>
+<text x="575" y="88" text-anchor="middle" font-size="14" fill="#6b5a4e">Claim score</text>
+<rect x="515" y="104" width="120" height="12" rx="6" fill="#e3d6c8"/><rect x="515" y="104" width="60" height="12" rx="6" fill="#b08a5a"/>
+<text x="575" y="140" text-anchor="middle" font-size="13" fill="#8a6a54">vague vs specific</text>
+<text x="575" y="200" text-anchor="middle" font-size="15" fill="#6b5a4e">Score per bank</text>
+</g>
+<g>
+<rect x="730" y="40" width="230" height="120" rx="14" fill="#5f7f2e"/>
+<text x="845" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Said</text>
+<text x="845" y="104" text-anchor="middle" font-size="13" fill="#e9f1dc">compared with</text>
+<text x="845" y="128" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">Financed</text>
+<text x="845" y="200" text-anchor="middle" font-size="15" fill="#6b5a4e">2. Reality check</text>
+</g>
+</svg>
+</div>
+<ol class="steps">
+<li><b>CSRD reports</b>Annual sustainability statements of five Italian banks.</li>
+<li><b>1. Text check</b>How specific and verifiable each climate claim is.</li>
+<li><b>2. Reality check</b>What each bank said, compared with what it finances.</li>
+</ol>
+<p>The first run already says something: every report landed in the moderate range, and most of the climate language was generic and could have come from any bank. The code is deliberately simple and readable, with no black-box AI, so anyone can check how each score is made.</p>
+<div class="btns" style="margin-top:8px"><a class="btn" style="border-color:var(--line);color:var(--ink)" href="https://github.com/Simran-2400/greenwashing-detector">See the code on GitHub</a></div>
+</div>
+</section>
+
+<section class="band alt" id="projects">
+<div class="wrap">
+<h2>Other projects</h2>
+<div class="grid">
+<article class="card wide"><span class="meta">Open-source, ongoing team project</span><h3>FSDA-bridge: robust statistics from Julia</h3><p>FSDA is the robust statistics toolbox for MATLAB built at the University of Parma by Prof. Marco Riani's group. This project makes it usable from Python, R and Julia. I'm on the Julia team, and my part is the examples and documentation, plus whatever breaks along the way.</p>
+<ul>
+<li>Wrote worked examples for all 16 routines on the project's shortlist, from outlier detection to clustering, each checked against MATLAB's own results.</li>
+<li>Built the package's documentation site, with 13 pages and the plots each function draws. The coordinators reviewed it and merged it.</li>
+<li>Tracked down why MATLAB data structures could come into Julia but not go back, and wrote the fix.</li>
+<li>Wrote a step-by-step diagnostic report on a MATLAB engine issue for the team's meeting with MathWorks.</li>
+</ul>
+<div class="links"><a href="https://github.com/UniprJRC/FSDA-bridge">Project on GitHub</a></div></article>
+<article class="card"><span class="meta">Research, team project</span><h3>Air quality in peace and war</h3><p>We compared PM2.5 and PM10 data from Parma and Kyiv around the October 2023 missile attack, using k-means clustering and regression in MATLAB. The team is now extending it with our own sensor data, aiming for a paper.</p><div class="links"><a href="https://github.com/Simran-2400/air-quality-peace-war">Code</a></div></article>
+<article class="card"><span class="meta">Machine learning, live app</span><h3>FairRent Emilia-Romagna</h3><p>A rental price checker for the region. An XGBoost model estimates a fair rent for a flat (R² of 0.797), so tenants can see if an offer is out of line.</p><div class="links"><a href="https://fairrent-parma.streamlit.app">Open the app</a></div></article>
+<article class="card"><span class="meta">Product, live app</span><h3>CaseIQ</h3><p>A practice platform for business cases, built like coding-practice sites but for consulting-style problems.</p><div class="links"><a href="https://caseiq.streamlit.app">Open the app</a></div></article>
+<article class="card"><span class="meta">Recommendation system</span><h3>YourCalling</h3><p>A cross-media recommendation engine covering 400 items across different media, in English, Italian and Hindi.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="experience">
+<div class="wrap">
+<h2>International programmes</h2>
+<div class="tl">
+<div class="row"><div class="when">Nov 2026<br>Évora, Portugal</div><div><h3>EU GREEN BIP: Entrepreneurship and Innovation for Sustainability 2.0</h3><p>A week at the University of Évora building a sustainable business plan in an international team. I also pitched Smart Label, a food QR idea from my team of three, at the EU GREEN entrepreneurship festival.</p></div></div>
+<div class="row"><div class="when">May 2026<br>Parma, Italy</div><div><h3>EU GREEN BIP: AI-Driven Strategies for Sustainable Business and Governance</h3><p>40 students from four European universities working on a challenge for Dallara Automobili. I was CTO in a team of six and built our financial simulator, including a two-year financial plan and ROI table for a community kart academy proposal.</p></div></div>
+<div class="row"><div class="when">March 2026<br>Parma, Italy</div><div><h3>W.I.D.E. international innovation programme, University of Parma</h3><p>Worked with Japanese exchange students on a real case from Energee3 and developed an AI service concept, which we presented to faculty and industry.</p><p style="margin-top:12px"><a class="btn" style="border-color:var(--line);color:var(--ink);min-height:40px" href="https://lnkd.in/dypXg85n">Read Energee3's article on our projects</a></p></div></div>
+<div class="row"><div class="when">Online</div><div><h3>EU GREEN Entrepreneurial Journey</h3><p>Six modules on sustainable entrepreneurship, from circular economy to financing. I wrote a business model canvas and plan for GreenBite Locker, a food-waste concept.</p></div></div>
+</div>
+
+<h2 style="margin-top:56px">Work experience</h2>
+<div class="tl">
+<div class="row"><div class="when">2026 to 2027<br>Parma, Italy</div><div><h3>Student tutor, Department of Economics and Management, University of Parma</h3><p>Selected through the department's tutoring call. I support students on the IBD master's programme with information and guidance.</p></div></div>
+<div class="row"><div class="when">Jan 2024 to Nov 2024<br>India, full-time</div><div><h3>Operations Team Member, PhysicsWallah</h3><ul><li>Handled student data and communication for around 500 students a day.</li><li>Coordinated between the IT cell, sales and other teams to solve student issues quickly.</li></ul></div></div>
+<div class="row"><div class="when">May 2023 to Jul 2023<br>Harda, India</div><div><h3>CA Intern, Meeta Agrawal and Company</h3><ul><li>Kept books and daily expenses for hospitals and businesses in Tally and Excel for tax filings.</li><li>Prepared documents for government tender applications.</li></ul></div></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="education">
+<div class="wrap two">
+<div>
+<h2>Education</h2>
+<div class="tl">
+<div class="row"><div class="when">2025 to 2027</div><div><h3>MSc Data Science for Management</h3><p>University of Parma, Italy. Taught in English. Coursework in statistics (robust methods, clustering, PCA), optimisation, programming in Python and SQL, and management accounting.</p></div></div>
+<div class="row"><div class="when">Graduated 2024</div><div><h3>Bachelor of Business Administration</h3><p>Lovely Professional University, India. CGPA 8.37 out of 10, First Division.</p></div></div>
+</div>
+</div>
+<div>
+<h2>Languages</h2>
+<div class="lang">
+<div><span>Hindi</span><span class="meter"><i style="width:100%"></i></span><span>Native</span></div>
+<div><span>English</span><span class="meter"><i style="width:88%"></i></span><span>Fluent</span></div>
+<div><span>Italian</span><span class="meter"><i style="width:35%"></i></span><span>A2, improving</span></div>
+</div>
+<h2 style="margin-top:40px">Beyond study</h2>
+<p style="margin:0;max-width:52ch">At university in India I joined outreach programmes for students with disabilities, worked with NGOs, and spent one summer teaching underprivileged children. I also helped run department trips and welcome packs for new students.</p>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<h2>Let's work together</h2>
+<p>I'm looking for a three-month research traineeship abroad in 2027, funded by an Erasmus+ grant, and I'm happy to join any project where careful work with data helps. Write to me any time.</p>
+<p class="mail"><a href="mailto:simran.vishnoi@studenti.unipr.it">simran.vishnoi@studenti.unipr.it</a></p>
+<div class="btns">
+<a class="btn main" href="cv.pdf">Download CV</a>
+<a class="btn" href="https://www.linkedin.com/in/simran-vishnoi">LinkedIn</a>
+<a class="btn" href="https://github.com/Simran-2400">GitHub</a>
+</div>
+</div>
+</section>
+<footer><div class="wrap">Simran Vishnoi, Parma. Last updated December 2026.</div></footer>
+</body>
+</html>
