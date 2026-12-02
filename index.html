@@ -7,7 +7,9 @@
 <meta name="description" content="Simran Vishnoi, MSc Data Science for Management student at the University of Parma. Research on sustainability reporting, greenwashing and data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: calm, academic, warm; a research profile a professor reads in 30 seconds
    IDEA: the first page of a sustainability report, read with a fact-checker's eye
@@ -110,7 +112,7 @@ footer{background:var(--brown);color:#bfae9f;font-size:13.5px;padding:0 max(5vw,
 </div>
 </div>
 <div class="portrait">
-<img src="photo.jpg" alt="Portrait of Simran Vishnoi" width="600" height="600">
+<img src="photo.jpg" alt="Portrait of Simran Vishnoi" width="480" height="480" fetchpriority="high" decoding="async">
 <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#9cc068" stroke-width=".5" stroke-dasharray="1.2 2.2"/></svg>
 <span class="tag t1">Sustainability reporting</span>
 <span class="tag t2">Python + NLP</span>
